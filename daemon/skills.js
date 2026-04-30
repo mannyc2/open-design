@@ -2,7 +2,7 @@
 // front-matter, returns listing. No watching in this MVP — re-scans on every
 // GET /api/skills, which is fine for dozens of skills.
 
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { parseFrontmatter } from "./frontmatter.js";
 
@@ -21,7 +21,7 @@ export async function listSkills(skillsRoot) {
     try {
       const stats = await stat(skillPath);
       if (!stats.isFile()) continue;
-      const raw = await readFile(skillPath, "utf8");
+      const raw = await Bun.file(skillPath).text();
       const { data, body } = parseFrontmatter(raw);
       const hasAttachments = await dirHasAttachments(dir);
       const mode = data.od?.mode || inferMode(body, data.description);

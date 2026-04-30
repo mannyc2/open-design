@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 
 import { validateArtifactManifestInput } from './artifact-manifest.js';
 
@@ -12,12 +12,12 @@ function validBase() {
 }
 
 describe('validateArtifactManifestInput', () => {
-  it('rejects empty exports', () => {
+  test('rejects empty exports', () => {
     const res = validateArtifactManifestInput({ ...validBase(), exports: [] }, 'index.html');
     expect(res.ok).toBe(false);
   });
 
-  it('rejects invalid kind and renderer and export', () => {
+  test('rejects invalid kind and renderer and export', () => {
     expect(
       validateArtifactManifestInput(
         { ...validBase(), kind: 'evil-kind', renderer: 'html', exports: ['html'] },
@@ -38,7 +38,7 @@ describe('validateArtifactManifestInput', () => {
     ).toBe(false);
   });
 
-  it('rejects traversal in supportingFiles', () => {
+  test('rejects traversal in supportingFiles', () => {
     const res = validateArtifactManifestInput(
       { ...validBase(), supportingFiles: ['../secret.txt'] },
       'index.html',

@@ -140,7 +140,7 @@ function artifactManifestNameFor(name) {
 async function readManifestForPath(projectDirPath, relPath) {
   const manifestPath = path.join(projectDirPath, artifactManifestNameFor(relPath));
   try {
-    const raw = await readFile(manifestPath, 'utf8');
+    const raw = await Bun.file(manifestPath).text();
     const parsed = parseManifest(raw);
     if (parsed) return parsed;
   } catch (err) {
